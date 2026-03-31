@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+body {
+  font-family: 'Google Sans', 'Inter', sans-serif;
+}
+
+/* Custom Scrollbar for areas that need it */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #aaa;
+}
+
+@media print {
+  @page {
+    margin: 0;
+    size: auto;
+  }
+  
+  html, body {
+    height: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  /* Hide UI elements */
+  header, 
+  aside, 
+  nav,
+  .no-print,
+  button,
+  [role="button"],
+  div[class*="border-r"],
+  div[class*="h-[70px]"],
+  div[class*="h-[50px]"] { 
+    display: none !important; 
+  }
+
+  /* RightPreview wrapper usually has some padding/bg */
+  div[class*="flex-1 overflow-auto"] {
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+
+  /* Force the PreviewCanvas (the actual A4 white sheet) to be top-left */
+  div[class*="PreviewCanvas"] {
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* Make sure the main layout doesn't use flex/padding that pushes the page */
+  main, div[class*="flex h-screen"] {
+    display: block !important;
+    height: auto !important;
+  }
+}

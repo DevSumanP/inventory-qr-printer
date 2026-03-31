@@ -1,0 +1,49 @@
+/* ── ADD THIS BLOCK TO YOUR globals.css ─────────────────────────────────── */
+
+@media print {
+
+    /* Reset browser default page margins so labels start exactly at the sheet edge */
+    @page {
+        margin: 0;
+        padding: 0;
+        size: A4 portrait;
+        /* Change to 'letter' if needed, or set exact custom size */
+    }
+
+    /* Hide everything except the print label layout */
+    body>* {
+        display: none !important;
+    }
+
+    /* The Next.js root div — show only the print canvas inside it */
+    body #__next,
+    body>div {
+        display: block !important;
+    }
+
+    /* Hide the entire app UI: header, sidebar, preview chrome */
+    header,
+    nav,
+    aside,
+    .print\:hidden,
+    [class*="LeftSidebar"],
+    [class*="Header"],
+    [class*="RightPreview"]>*:not(.print-canvas-wrapper) {
+        display: none !important;
+    }
+
+    /* Remove shadows/borders that add visual noise on print */
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        box-shadow: none !important;
+    }
+
+    /* The print layout div gets full page */
+    .print\:block {
+        display: block !important;
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+    }
+}
